@@ -20,21 +20,22 @@ They only run when the storage pool is healthy. Check the *Storage* page.
 
 A disk that is in use cannot be chosen; *Storage → Disks & array* lists such disks with the reason.
 
-A disk that **still holds a file system or partitions** is refused by the pool wizard and by extra pools.
+A disk that **still holds a file system or partitions** is refused by the pool wizard and by extra pools. Wipe it first:
 
-- For the **main pool**, add it with **Add data disk** or **Add parity disk** instead. It is erased after you confirm.
-- For an **extra pool**, the disk has to be wiped first. The dashboard has no button for this yet. You can do it in the web terminal
-  (turn it on under *System → Settings → Access*) or on the console, with the Linux account from the first start.
+1. Open the pool wizard on *Storage → Disks & array* (shown while there is no main pool), or go to *Storage → Extra pools*. Disks
+   with old data are listed there under the disks that cannot be selected.
+2. Click **Wipe disk**. You see what is on the disk: each partition with its file system and name.
+3. Check the size, model and serial number. Type the serial number (or the device name, such as `sdc`, if the disk has none) and
+   confirm. The dashboard may ask for your password. After that the disk can be selected.
 
-> **Danger:** wiping the wrong disk destroys its data, including that of your pool. Check the size and serial number twice, and only
-> continue when you are certain.
+> **Danger:** treat everything on the disk as lost. Wiping removes the partitions and file system signatures; it does **not**
+> overwrite the data, so it is not a secure erase before you give a disk away.
 
-```bash
-lsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,MOUNTPOINTS
-sudo wipefs -a /dev/sdX      # replace sdX by the disk you identified, for example sdc or nvme1n1
-```
+The button is not offered for a disk that is in use, nor for a disk that belonged to a software RAID, LVM, an encrypted volume or
+swap. The dashboard leaves those alone on purpose.
 
-The disk must not show a mount point. Reload the page afterwards.
+For the **main pool** you can also add a disk with old data directly with **Add data disk** or **Add parity disk**. It is erased
+after you confirm.
 
 ## The sync is blocked (quarantine)
 

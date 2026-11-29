@@ -28,8 +28,9 @@ Go to *Storage → Disks & array*. **All disks you choose are erased.**
 **With empty disks:** use the wizard that appears while there is no pool. Give every disk a role and start the pool. The wizard needs
 at least one parity disk.
 
-**With disks that already hold data:** the wizard does not offer them. Add them one at a time with **Add data disk** first and then
-**Add parity disk**. You see what will happen and have to confirm; everything on the disk is erased.
+**With disks that already hold data:** the wizard does not offer them straight away. Use **Wipe disk** below the list of disks,
+after which you can give them a role. See [a disk cannot be selected](troubleshooting.md#a-disk-cannot-be-selected) for what is
+and is not offered.
 
 Afterwards, start a sync on the *Overview* tab of the Storage page to calculate the parity.
 
@@ -95,5 +96,5 @@ The new disk must be at least as big as the old one, and not bigger than the par
 | RAID1C4 | 4 or more | 3 failed disks |
 | single | 1 or more | nothing: a failed disk loses its files |
 
-All chosen disks are erased. An extra pool only accepts **empty disks**; see
-[a disk cannot be selected](troubleshooting.md#a-disk-cannot-be-selected).
+All chosen disks are erased. An extra pool only accepts **empty disks**. A disk with old data can be emptied first with
+**Wipe disk** on the same page; see [a disk cannot be selected](troubleshooting.md#a-disk-cannot-be-selected).
