@@ -1,0 +1,68 @@
+# System
+
+[← Contents](README.md)
+
+## Updates
+
+![Updates](images/updates.webp)
+
+*System → Updates* handles two things.
+
+**Sharvara itself** comes as a signed release; a release that is not signed is never accepted. If an update fails, the previous
+version is put back. Choose an update profile:
+
+| Profile | Offers |
+|---|---|
+| **General** | Tested versions. Few problems expected. |
+| **Early adopter** | New features sooner, including BETA versions. Used by new installations of a BETA image. |
+| **Developer** | Versions still being built. Only for testing. |
+
+While Sharvara is in BETA there is no release on the General profile yet.
+
+**Debian packages:** security updates can be installed automatically, without an automatic restart. Install other updates here. The
+page tells you when a restart is needed.
+
+## Secure access
+
+*System → Settings → Access*:
+
+- **Certificates:** import the certificate authority of your NAS to remove the browser warning.
+- **Your own domain:** with a free Let's Encrypt certificate, proven through your DNS provider, so the NAS does not have to be
+  reachable from the internet.
+- **Client certificate:** optionally require it for administration, on port 9787.
+- **SSH** and the **web terminal** are off by default. Both sign in with the Linux account from the first start.
+- **Allowed networks:** by default only private (home) networks can reach the NAS.
+
+Changes that could lock you out must be confirmed within a short time, otherwise they are undone.
+
+## Firewall
+
+![Firewall](images/firewall.webp)
+
+*System → Settings → Firewall*. The firewall is **on** by default: only the allowed networks can connect. You can open or close single
+services and add your own rules. Opening a service to everybody exposes it to the internet if your router lets it through. **Do not
+expose the dashboard to the internet** unless you know what you are doing; use a VPN instead.
+
+## Notifications
+
+*System → Settings → Notifications*: ntfy, Discord or e-mail, with quiet hours. Critical messages always come through. Turn on at
+least one channel, so you hear about disk, sync and update problems.
+
+## UPS
+
+*System → UPS*: connect a UPS with a USB cable and turn support on. By default the NAS shuts down cleanly at 20% battery or 5 minutes
+remaining.
+
+## Users
+
+*Users* manages accounts for the dashboard. SMB users for file sharing are separate (see [Sharing files](shares.md)).
+
+| Role | Can |
+|---|---|
+| **Viewer** | look only |
+| **Operator** | also operate SnapRAID and Docker |
+| **Admin** | everything; needs two-step verification |
+
+## Logs
+
+*System → Log* shows who changed what (a tamper-evident audit log) and the messages of the system services.

@@ -1,0 +1,50 @@
+# Data protection
+
+[← Contents](README.md)
+
+![Data protection](images/protection.webp)
+
+None of these replaces another. A good setup has **parity**, **snapshots** and **a copy outside the NAS**.
+
+| What can go wrong | What protects you |
+|---|---|
+| A disk breaks | [Parity](storage.md), or the redundancy of an extra pool |
+| A file is deleted, overwritten or encrypted | Snapshots |
+| The whole NAS is lost (fire, theft, defect) | Replication, rsync or cloud sync |
+| The system disk breaks | A backup of the settings |
+
+## Snapshots
+
+![Snapshots](images/snapshots.webp)
+
+*Data protection → Snapshots*. A snapshot is a read-only picture of your files at one moment. It lives on the same disks, so it does
+not protect against a broken disk.
+
+- Taken every hour. Kept by default: 24 hourly, 14 daily, 8 weekly and 6 monthly.
+- A disk with less than 5% free space is skipped.
+- **Browse** a snapshot and restore files **as a copy** next to the original; nothing is overwritten.
+- Manual snapshots stay until you remove them.
+
+## Replication to a second Sharvara NAS
+
+On the same page. Only what changed is sent, encrypted over SSH. The second NAS needs a Btrfs folder to receive the copy. The page
+gives you the line to add on that NAS; the key can only manage that one folder.
+
+## Rsync
+
+*Data protection → Rsync* copies a folder to another folder, an external disk or another server over SSH, on a schedule or when you
+ask. With **mirror** on, files that no longer exist in the source are **deleted** on the destination. An empty source is never
+mirrored.
+
+## Cloud sync
+
+*Data protection → Cloud sync* synchronises folders with **S3-compatible storage, WebDAV or SFTP**.
+
+You can encrypt files and file names before they leave the NAS. **Keep the password and the salt somewhere else** (for example in a
+password manager). Without them the files in the cloud cannot be read, even if the NAS is gone.
+
+## Backup of the settings
+
+*System → Settings → System* exports users, shares, schedules and tasks to one file, encrypted with a password you choose. **Your
+files are not in it.** Keep the file and the password outside the NAS. After a new installation you restore it from the same page;
+some items need the same disks or the same hardware, and the page tells you which.
