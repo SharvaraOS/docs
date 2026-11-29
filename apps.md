@@ -6,6 +6,30 @@
 
 Apps are Docker containers. Docker runs when the storage pool is healthy.
 
+## Opening an app
+
+The card of a running app has an **Open** button with the port number. It opens the app's web page in a new tab, also for apps
+that run on the network of the NAS itself, such as Home Assistant or Plex. Some details:
+
+- Apps that use HTTPS may have their own certificate, so your browser can show a warning.
+- AdGuard Home also has a **Setup page** link, for its first installation.
+- Some apps get no button: those without a web page, and Vaultwarden, whose web vault only works over HTTPS.
+- An app that Sharvara does not know gets plain links to its published ports. If it runs on the network of the NAS, it gets no
+  link unless you add the label below.
+
+For your own stacks you can name the web page with a label in the compose file:
+
+```yaml
+services:
+  myapp:
+    image: example/myapp
+    labels:
+      sharvara.webui: "8123"
+```
+
+The value is the port you type in the browser. You can add `https://` and a path (`"https://8443"`, `"32400/web"`), or use
+`"none"` to show no link.
+
 ## App store
 
 ![App store](images/app-store.webp)
