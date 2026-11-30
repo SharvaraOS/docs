@@ -10,13 +10,23 @@
 - A USB stick, and a network cable.
 
 This version has been tested in a virtual machine with 4 processor cores, 4 GB of memory and a 40 GB system disk. Real hardware
-and Secure Boot have not been tested yet. If the USB stick does not start, try again with Secure Boot turned off.
+has not been tested yet.
+
+## Secure Boot
+
+The image is made to start with Secure Boot on. In the virtual machine, this image started from a USB stick up to the choice of
+disk, and a complete installation was done with an earlier build that starts the same way.
+
+- Some computers only accept it after you allow **Microsoft 3rd party UEFI CA** (the name differs per maker) in the firmware
+  settings. If the stick still does not start, turn Secure Boot off.
+- With Secure Boot on, the computer cannot hibernate.
+- The NVIDIA driver that you can install later has not been tested with Secure Boot and may not load.
 
 ## Download and check
 
 1. Download the ISO from <https://sharvaraos.com/>.
 2. Check the download: its SHA-256 must equal the value on the download page.
-3. Write the ISO to a USB stick, for example with balenaEtcher.
+3. Write the ISO to a USB stick as an exact copy, for example with balenaEtcher or Rufus in DD mode.
 
 To get the SHA-256 of the file:
 
