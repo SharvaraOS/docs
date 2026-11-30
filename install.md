@@ -9,13 +9,12 @@
 - One or more other disks for your data.
 - A USB stick, and a network cable.
 
-This version has been tested in a virtual machine with 4 processor cores, 4 GB of memory and a 40 GB system disk. Real hardware
-has not been tested yet.
+This version has been tested in a virtual machine with 4 processor cores, 4 GB of memory and a 40 GB system disk, and installed
+completely on one real computer. Other hardware has not been tested.
 
 ## Secure Boot
 
-The image is made to start with Secure Boot on. In the virtual machine, this image started from a USB stick up to the choice of
-disk, and a complete installation was done with an earlier build that starts the same way.
+The image is made to start with Secure Boot on. This worked on the real computer, and in the virtual machine.
 
 - Some computers only accept it after you allow **Microsoft 3rd party UEFI CA** (the name differs per maker) in the firmware
   settings. If the stick still does not start, turn Secure Boot off.
