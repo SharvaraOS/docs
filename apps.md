@@ -60,6 +60,26 @@ dump.
 A graphics card (Intel, AMD or NVIDIA) can be given to a container when installing or later. *System → GPU* shows what was found.
 This has not been tested on real hardware for this version.
 
+### NVIDIA and Secure Boot
+
+With an NVIDIA card, turn Secure Boot off in the firmware (BIOS/UEFI) settings of the computer. If you want to keep Secure Boot
+on, enroll the key that signs the driver. The NVIDIA driver is built on your NAS and signed with a key that your computer does not
+know yet. These steps have not been tested on a real NVIDIA card.
+
+1. Open the web terminal (turn it on under *Settings → Access*) or connect with SSH, and sign in with the Linux account from the
+   first start.
+2. Check that Secure Boot is on: `mokutil --sb-state`
+3. Offer the key to the computer: `sudo mokutil --import /var/lib/dkms/mok.pub`. After your own password it asks for a new one-time
+   password, twice. Use only letters and digits: the next screen may use a US keyboard layout. If the file does not exist, the driver
+   has not been built yet: install it first under *System → GPU → Change driver profile*.
+4. Restart the NAS with a monitor and keyboard connected; this step cannot be done remotely. A blue screen appears for about
+   10 seconds: press a key.
+5. Choose *Enroll MOK → Continue → Yes*, type the one-time password and restart.
+6. Check that the driver works: `sudo nvidia-smi`
+
+You do this once: kernel updates keep using the same key. After reinstalling Sharvara, do it again. If you missed the blue screen,
+start again at step 3.
+
 ## Plugins
 
 *System → Plugins → Catalog* adds extra services to Sharvara itself. Plugins are signed, and you see what permissions a plugin asks

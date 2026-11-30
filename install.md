@@ -19,7 +19,7 @@ The image is made to start with Secure Boot on. This worked on the real computer
 - Some computers only accept it after you allow **Microsoft 3rd party UEFI CA** (the name differs per maker) in the firmware
   settings. If the stick still does not start, turn Secure Boot off.
 - With Secure Boot on, the computer cannot hibernate.
-- The NVIDIA driver that you can install later has not been tested with Secure Boot and may not load.
+- With an NVIDIA graphics card, turn Secure Boot off, or enroll the driver's key: see [NVIDIA and Secure Boot](apps.md#nvidia-and-secure-boot).
 
 ## Download and check
 
