@@ -38,15 +38,16 @@ A balloon VM made before version 2.3.15 stays at its minimum. Shut it down, open
 
 A VM can get a graphics card of the NAS for itself.
 
-> **Not tested with a real graphics card.** So far this has only been tested with an emulated card in a virtual machine. How an
-> NVIDIA, AMD or Intel card behaves, including its driver inside Windows, is not known yet.
+> **Tested with one real graphics card.** So far passthrough has been tested with a GeForce GTX 1060, and with an emulated card
+> in a virtual machine. How other cards behave is not known yet.
 
 **Before you start**
 
 - Turn on virtualisation and **VT-d** (Intel) or **AMD-Vi** (AMD) in the firmware (BIOS/UEFI) of the computer.
-- Preferably put the card in before you install Sharvara. Adding, removing or moving a card can change the name of the network
-  adapter. The NAS then has no network until its network configuration is corrected, with a monitor and keyboard. This was seen
-  in a virtual machine.
+- From version 2.3.16 on, the NAS recognises its network card by the MAC address, so the card keeps its name when you add, remove
+  or move another card. Restart once after updating to 2.3.16 or later before you change hardware. A USB network card already has a
+  name based on its MAC address; wireless cards are not covered. This has been tested in a virtual machine, not on real hardware:
+  have a monitor and keyboard at hand.
 - A card that is set aside is no longer available to the NAS itself and to its apps (containers).
 - If it is the card that shows the screen of the NAS, the NAS has no picture on it any more, also not when something is wrong.
   With built-in graphics in the processor, make that the primary display in the firmware.

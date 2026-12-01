@@ -8,7 +8,7 @@
 
 | Part | What it does |
 |---|---|
-| **Data disks** | Formatted as Btrfs and combined into one folder, `/mnt/storage`. Disks of different sizes are fine. |
+| **Data disks** | Formatted as Btrfs, or [imported with their files](#import-a-disk-with-files), and combined into one folder, `/mnt/storage`. Disks of different sizes are fine. |
 | **Parity disks** (1 to 4) | Let SnapRAID rebuild the files of a broken disk. Each one covers one more simultaneous failure. |
 | **Write cache** (optional) | One or more SSDs. New files land here first; two or more disks form a mirror. |
 | **Extra pools** (optional) | Separate Btrfs pools with their own redundancy, for example for virtual machines. |
@@ -23,7 +23,8 @@ Rules for parity:
 
 ![Disks and array](images/disks.webp)
 
-Go to *Storage → Disks & array*. **All disks you choose are erased.**
+Go to *Storage → Disks & array*. **All disks you choose in the wizard are erased.** To keep the files on a disk,
+[import it](#import-a-disk-with-files) instead.
 
 **With empty disks:** use the wizard that appears while there is no pool. Give every disk a role and start the pool. The wizard needs
 at least one parity disk.
@@ -33,6 +34,43 @@ after which you can give them a role. See [a disk cannot be selected](troublesho
 and is not offered.
 
 Afterwards, start a sync on the *Overview* tab of the Storage page to calculate the parity.
+
+## Import a disk with files
+
+For a disk that already holds files, for example from Unraid or another Linux NAS. The disk becomes a data disk **without being
+formatted**.
+
+> **Importing needs version 2.3.16 or later.** After installing from the 2.3.14 image, first install the update under
+> *System → Updates*. Before that, adding a disk **erases** it.
+
+> **Keep a copy of anything you cannot lose.** Importing has been tested in a virtual machine, not with disks from a real Unraid
+> system.
+
+1. Go to *Storage → Disks & array*, find **Import a disk with files**, choose the disk and click **Show preview**. The preview
+   changes nothing and shows what was found.
+2. Confirm with **Import without formatting**. Mounting a large disk can take a minute or two; do not restart the NAS meanwhile.
+3. Add your parity disks (a parity disk is **always formatted**) and start a sync. Until a sync has succeeded, the imported files
+   have no parity.
+
+A disk can be imported when it holds exactly one **XFS** or **Btrfs** file system, on the whole disk or on its only partition.
+These are refused:
+
+- more than one partition or file system;
+- ext4, ZFS, encrypted (LUKS) and RAID disks;
+- a Btrfs file system spread over more than one disk, such as an Unraid cache pool;
+- a Btrfs disk with its own subvolumes (apart from `.snapshots`): parity would skip the files in them;
+- a disk that already belonged to a Sharvara pool;
+- a disk with less than 2 GiB free, or bigger than the parity disk.
+
+Good to know:
+
+- An older Btrfs disk may first need a conversion. The preview then shows **step 1 of 2**. This can take long on a large disk; do
+  not restart the NAS. Afterwards, show the preview again and import the disk.
+- An **XFS** disk has parity only: no snapshots, Previous Versions, Btrfs check or replication. If you replace it, the new disk
+  becomes Btrfs.
+- Files keep their owner. The preview shows owners that have no account on this NAS (Unraid uses 99:100). Changing the rights on
+  imported folders under *Shares → Permissions* has not been tested.
+- Folders named `appdata` or `domains` at the top of the disk stay outside the parity.
 
 ## Write cache and Mover
 
@@ -80,7 +118,9 @@ Choose the disk on *Storage → Disks & array* and start the replacement.
 | The old disk **still works** | Everything is copied while the pool stays in use. The old disk is not erased. |
 | The disk is **gone or broken** | The files are rebuilt from parity. Only what was in the parity at the last sync comes back. During the rebuild (hours) the pool is read-only and apps and shares are off. |
 
-The new disk must be at least as big as the old one, and not bigger than the parity disk.
+The new disk must be at least as big as the old one, and not bigger than the parity disk. It must have no partitions; the page
+offers to wipe it. After a replacement by copying, run a sync before you replace another working disk. Rebuilding a broken disk is
+always possible.
 
 ## Extra pools
 
