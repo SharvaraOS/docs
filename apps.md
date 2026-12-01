@@ -60,6 +60,9 @@ dump.
 A graphics card (Intel, AMD or NVIDIA) can be given to a container when installing or later. *System → GPU* shows what was found.
 This has not been tested on real hardware for this version.
 
+A card can also be given to a virtual machine instead; it is then no longer available to containers. See
+[GPU passthrough](virtual-machines.md#graphics-card-for-a-vm-gpu-passthrough).
+
 ### NVIDIA and Secure Boot
 
 With an NVIDIA card, turn Secure Boot off in the firmware (BIOS/UEFI) settings of the computer. If you want to keep Secure Boot

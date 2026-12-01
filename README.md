@@ -2,7 +2,7 @@
 
 # Sharvara NAS OS documentation
 
-How to install and use Sharvara NAS OS. **Applies to version 2.3.14 BETA.**
+How to install and use Sharvara NAS OS. **Applies to version 2.3.15 BETA.**
 
 > **BETA.** This is a test version. It can contain errors that cause loss of data or an unreachable or insecure system. Keep
 > backups of everything you cannot afford to lose. **Parity and snapshots are not a backup** of a whole machine: also keep a copy
@@ -17,7 +17,7 @@ How to install and use Sharvara NAS OS. **Applies to version 2.3.14 BETA.**
 | [Sharing files](shares.md) | SMB and NFS, users and permissions, quotas, Active Directory |
 | [Data protection](data-protection.md) | Snapshots, replication, rsync, cloud sync, settings backup |
 | [Apps](apps.md) | App store, Dockge, updates, graphics cards, plugins |
-| [Virtual machines](virtual-machines.md) | Creating and using virtual machines |
+| [Virtual machines](virtual-machines.md) | Creating virtual machines, CPUs and memory, graphics cards |
 | [System](system.md) | Updates, secure access, firewall, notifications, UPS, users |
 | [Troubleshooting](troubleshooting.md) | Common problems and how to report a bug |
 

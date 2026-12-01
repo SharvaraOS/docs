@@ -9,7 +9,7 @@
 - One or more other disks for your data.
 - A USB stick, and a network cable.
 
-This version has been tested in a virtual machine with 4 processor cores, 4 GB of memory and a 40 GB system disk, and installed
+The installation image (version 2.3.14 BETA) has been tested in a virtual machine with 4 processor cores, 4 GB of memory and a 40 GB system disk, and installed
 completely on one real computer. Other hardware has not been tested.
 
 ## Secure Boot

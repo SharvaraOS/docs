@@ -12,12 +12,69 @@ Virtual machines run on the NAS with KVM. Your processor must support virtualisa
 1. *Virtual machines*: upload an installation ISO with the **ISO files** card at the bottom of the page. Keep the tab open until the
    upload is done; an interrupted upload can be resumed.
 2. Add a VM and choose a template: **Windows 11** (with TPM), **Windows 10**, **Linux** or **Other (BIOS)**.
-3. Set processors, memory and the size of the virtual disk. The disk only takes space as the VM writes.
+3. Set [CPUs and memory](#cpus-and-memory) and the size of the virtual disk. The disk only takes space as the VM writes.
 4. Choose where the disk goes. An **extra pool** is better suited than the main pool: parity only protects a virtual disk after a
    sync, and a VM changes its disk all the time.
 5. Start the VM and open the **console** in the browser. Allow pop-ups for the address of your NAS.
 
 For Windows, select the **VirtIO drivers ISO** in the wizard; without it the Windows installer does not see the disk.
+
+## CPUs and memory
+
+| Setting | Meaning |
+|---|---|
+| **Virtual CPUs**, **Cores**, **Threads** | The VM gets the product of the three, at most what the NAS has. Windows Home uses only 1 virtual CPU and Windows Pro at most 2, so for Windows raise the cores instead |
+| **CPU mode** | **Host Passthrough** (default): the VM sees the processor of the NAS with all its features, the fastest choice. **Host Model**: a standard processor model close to it, easier to move to other hardware |
+| **CPU set** | Optional, for example `0-3,8-11`: keeps the VM off the other cores. The NAS and other VMs can still use the chosen cores |
+| **Memory type** | **Fixed**: the VM always has all of its memory. **Balloon**: a minimum and a maximum |
+
+With **Balloon** the VM starts with the minimum and takes more, up to the maximum, only when it is about to run out. It does not
+give that memory back by itself. The system in the VM needs the balloon driver; Linux has it. With Windows this has not been
+tested and the VM may stay at the minimum: choose **Fixed** if you are not sure.
+
+A balloon VM made before version 2.3.15 stays at its minimum. Shut it down, open **Edit** and apply the change that is offered.
+
+## Graphics card for a VM (GPU passthrough)
+
+A VM can get a graphics card of the NAS for itself.
+
+> **Not tested with a real graphics card.** So far this has only been tested with an emulated card in a virtual machine. How an
+> NVIDIA, AMD or Intel card behaves, including its driver inside Windows, is not known yet.
+
+**Before you start**
+
+- Turn on virtualisation and **VT-d** (Intel) or **AMD-Vi** (AMD) in the firmware (BIOS/UEFI) of the computer.
+- Preferably put the card in before you install Sharvara. Adding, removing or moving a card can change the name of the network
+  adapter. The NAS then has no network until its network configuration is corrected, with a monitor and keyboard. This was seen
+  in a virtual machine.
+- A card that is set aside is no longer available to the NAS itself and to its apps (containers).
+- If it is the card that shows the screen of the NAS, the NAS has no picture on it any more, also not when something is wrong.
+  With built-in graphics in the processor, make that the primary display in the firmware.
+
+**Steps**
+
+1. *System → GPU*, under **Graphics cards for virtual machines**: tick the card, view the preview and apply. All functions of the
+   card, such as its sound output, are set aside together.
+2. Restart the NAS. The card then shows **Set aside for virtual machines**.
+3. Add a VM, or shut one down and open **Edit**, and tick the card under **GPU**. A modern card works best with machine type q35
+   and UEFI.
+
+| Option under GPU | Meaning |
+|---|---|
+| **Hide from MSR** | The VM cannot see that it runs on KVM. Only needed for drivers that refuse to work in a virtual machine; current NVIDIA drivers do not need it |
+| **Ensure Display Device** | On: the VM also has a virtual screen, shown by the browser console. Off: only a monitor on the graphics card shows a picture |
+
+The driver for the card is installed **inside the VM**. The NAS does not need a driver of the maker for this.
+
+**Limits**
+
+- A VM with a graphics card has fixed memory, and can have at most 4 cards.
+- One card can belong to several VMs, but only one of them can run at a time.
+- Some cards cannot be set aside, for example graphics built into some processors, or a card that shares an IOMMU group with
+  another device. The page says why; another slot on the motherboard can help in the second case.
+- A VM does not start when its card is gone or no longer set aside.
+- To use the card on the NAS again: remove it from every VM, untick it under *System → GPU*, apply and restart.
+- Passthrough together with Secure Boot has not been tested.
 
 ## Network
 
