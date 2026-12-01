@@ -55,7 +55,8 @@ A VM can get a graphics card of the NAS for itself.
 
 1. *System → GPU*, under **Graphics cards for virtual machines**: tick the card, view the preview and apply. All functions of the
    card, such as its sound output, are set aside together.
-2. Restart the NAS. The card then shows **Set aside for virtual machines**.
+2. Wait until the progress shows that the operation is done (a minute or two: the boot files are rebuilt), then restart the NAS.
+   The card then shows **Set aside for virtual machines**.
 3. Add a VM, or shut one down and open **Edit**, and tick the card under **GPU**. A modern card works best with machine type q35
    and UEFI.
 

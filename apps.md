@@ -67,7 +67,8 @@ A card can also be given to a virtual machine instead; it is then no longer avai
 
 With an NVIDIA card, turn Secure Boot off in the firmware (BIOS/UEFI) settings of the computer. If you want to keep Secure Boot
 on, enroll the key that signs the driver. The NVIDIA driver is built on your NAS and signed with a key that your computer does not
-know yet. These steps have not been tested on a real NVIDIA card.
+know yet. These steps have not been tested on a real NVIDIA card. They are about using the card on the NAS and in containers;
+giving it to a virtual machine needs no NVIDIA driver on the NAS.
 
 1. Open the web terminal (turn it on under *Settings → Access*) or connect with SSH, and sign in with the Linux account from the
    first start.
