@@ -41,22 +41,18 @@ after you confirm.
 ## The screen freezes in a virtual machine
 
 Only when Sharvara itself runs in a virtual machine with a **QXL** graphics card (used for SPICE screens), as can happen on
-TrueNAS, Proxmox or virt-manager. The screen of the VM freezes, a restart hangs and parts of the dashboard keep loading, while
-shares keep working. The kernel log shows `[TTM] Buffer eviction failed`. This is a known problem in the Linux kernel
-([Debian bug 1054514](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1054514)).
+TrueNAS, Proxmox or virt-manager. With the QXL driver of Linux the screen could freeze, after which a restart hung and parts of
+the dashboard kept loading, while shares kept working. The kernel log then shows `[TTM] Buffer eviction failed`. This is a known
+problem in the Linux kernel ([Debian bug 1054514](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1054514)).
 
-- If your virtualisation software lets you choose the graphics card of the VM, choose another one, such as VirtIO or VGA.
-- Otherwise turn the QXL driver off on the NAS, with SSH or the terminal:
+**From version 2.3.17 on, Sharvara turns the QXL driver off.** The screen keeps showing a picture; this was tried on a TrueNAS
+virtual machine with a VNC screen.
 
-  ```text
-  echo 'GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX module_blacklist=qxl"' | sudo tee /etc/default/grub.d/zz-no-qxl.cfg && sudo update-grub && sudo reboot
-  ```
-
-  The screen of the VM keeps showing a picture; this was tried on a TrueNAS VM with a VNC screen.
-
-  To undo it: `sudo rm /etc/default/grub.d/zz-no-qxl.cfg && sudo update-grub && sudo reboot`.
-- If a restart already hangs and SSH still works, `sudo sh -c 'sync; echo b > /proc/sysrq-trigger'` restarts at once. Like a power
-  cut, this can lose data that was not yet written. Otherwise stop and start the VM in your virtualisation software.
+- On an older version: install the update under *System → Updates* and restart once. If the screen is already frozen, that restart
+  can hang; stop and start the VM in your virtualisation software.
+- On such a virtual machine, system messages can appear between the questions of the first start. Typing your answers still works.
+- To turn the driver on again: `sudo rm /etc/default/grub.d/sharvara-no-qxl.cfg && sudo update-grub && sudo reboot`. If you turned
+  the driver off by hand before, also remove your own file, for example `/etc/default/grub.d/zz-no-qxl.cfg`.
 
 ## The sync is blocked (quarantine)
 

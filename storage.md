@@ -40,8 +40,8 @@ Afterwards, start a sync on the *Overview* tab of the Storage page to calculate 
 For a disk that already holds files, for example from Unraid or another Linux NAS. The disk becomes a data disk **without being
 formatted**.
 
-> **Importing needs version 2.3.16 or later.** After installing from the 2.3.14 image, first install the update under
-> *System → Updates*. Before that, adding a disk **erases** it.
+> **Importing needs version 2.3.16 or later.** On an older version, first install the update under *System → Updates*: until
+> then, adding a disk **erases** it.
 
 > **Keep a copy of anything you cannot lose.** Importing has been tested in a virtual machine, not with disks from a real Unraid
 > system.
