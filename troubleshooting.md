@@ -52,6 +52,8 @@ shares keep working. The kernel log shows `[TTM] Buffer eviction failed`. This i
   echo 'GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX module_blacklist=qxl"' | sudo tee /etc/default/grub.d/zz-no-qxl.cfg && sudo update-grub && sudo reboot
   ```
 
+  The screen of the VM keeps showing a picture; this was tried on a TrueNAS VM with a VNC screen.
+
   To undo it: `sudo rm /etc/default/grub.d/zz-no-qxl.cfg && sudo update-grub && sudo reboot`.
 - If a restart already hangs and SSH still works, `sudo sh -c 'sync; echo b > /proc/sysrq-trigger'` restarts at once. Like a power
   cut, this can lose data that was not yet written. Otherwise stop and start the VM in your virtualisation software.
