@@ -22,6 +22,37 @@ While Sharvara is in BETA there is no release on the General profile yet.
 **Debian packages:** security updates can be installed automatically, without an automatic restart. Install other updates here. The
 page tells you when a restart is needed.
 
+## Network
+
+*System → Settings → Network* shows every network card with its address, speed and driver, and lets you change them. Each card (and each
+bond or VLAN) is set to **DHCP**, to a **fixed address**, or to **no address** (for a card that only carries a VLAN or a bridge). You can
+also set the default gateway, DNS servers and MTU.
+
+**Bond.** *Add a bond* combines two to eight cards into one connection:
+
+| Mode | Use |
+|---|---|
+| **Failover** (active-backup) | One card carries the traffic, the other takes over when its cable or switch port fails. The switch needs nothing. |
+| **LACP** (802.3ad) | Cards share the traffic. The switch ports must be set up for LACP. **Not tested yet** (it needs a switch that supports it). |
+| **Adaptive load balancing** (balance-alb) | Spreads traffic over the cards without help from the switch. |
+| **Balance-xor** | Spreads traffic by address; the switch ports usually need a static link group. |
+
+The cards give up their own address; the bond gets one instead (DHCP or fixed). A card is in one bond at most.
+
+**VLAN.** *Add a VLAN* makes a separate network (number 1 to 4094) on the same cable, on a card or on a bond. The port of the switch
+has to pass that VLAN (tagged). The VLAN gets its own address, or none.
+
+**Bridge for virtual machines.** Tick *Bridge for virtual machines* on a card, bond or VLAN. The address of the NAS moves to the bridge.
+Not possible on wireless cards. In Hyper-V, the card of this VM must allow MAC address spoofing, otherwise the traffic of the virtual
+machines does not get through.
+
+**Safety net.** Changes to the network are undone if you do not confirm them: within 60 seconds, and within **180 seconds** when you
+change a bond, a VLAN or the cards in them (the connection drops briefly while the router hands out an address). That also holds when
+the NAS restarts in the meantime. At most one device can have a default gateway.
+
+Bonds and VLANs have been tested in a virtual machine (failover and the other modes, tagged traffic, a bridge on a VLAN, restart and
+automatic undo), not on a real switch.
+
 ## Secure access
 
 *System → Settings → Access*:

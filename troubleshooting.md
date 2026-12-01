@@ -24,7 +24,8 @@ A disk that **still holds a file system or partitions** is refused by the pool w
 [import it](storage.md#import-a-disk-with-files). To use it as an empty disk, wipe it first:
 
 1. Open the pool wizard on *Storage → Disks & array* (shown while there is no main pool), or go to *Storage → Extra pools*. Disks
-   with old data are listed there under the disks that cannot be selected.
+   with old data are listed there under the disks that cannot be selected. With a main pool already in place, the same list is
+   on the *Disks & array* tab.
 2. Click **Wipe disk**. You see what is on the disk: each partition with its file system and name.
 3. Check the size, model and serial number. Type the serial number (or the device name, such as `sdc`, if the disk has none) and
    confirm. The dashboard may ask for your password. After that the disk can be selected.
@@ -32,8 +33,10 @@ A disk that **still holds a file system or partitions** is refused by the pool w
 > **Danger:** treat everything on the disk as lost. Wiping removes the partitions and file system signatures; it does **not**
 > overwrite the data, so it is not a secure erase before you give a disk away.
 
-The button is not offered for a disk that is in use, nor for a disk that belonged to a software RAID, LVM, an encrypted volume or
-swap. The dashboard leaves those alone on purpose.
+The button is not offered for a disk that is in use. A disk of an old **software RAID, an LVM volume group or swap** can be wiped
+too, as long as nothing of it is mounted or open. An LVM volume group that is switched on is switched off first, and only when
+none of its volumes is in use. **Encrypted (LUKS) disks are always refused**; remove their encryption on the machine that made
+them, or wipe them from the command line if you are sure.
 
 For the **main pool** you can also add a disk with old data directly with **Add data disk** or **Add parity disk**. It is erased
 after you confirm.

@@ -83,7 +83,7 @@ The driver for the card is installed **inside the VM**. The NAS does not need a 
 | Choice | The VM |
 |---|---|
 | **NAT** | reaches the network but cannot be reached from it |
-| **Bridge** | gets its own address from your router. First turn on the bridge for virtual machines under *System → Settings → Network* |
+| **Bridge** | gets its own address from your router. First turn on the bridge for virtual machines under *System → Settings → Network*. One bridge serves any number of virtual machines. It can sit on a network card, on a [bond](system.md#network) or on a VLAN, so virtual machines can live in their own VLAN. A bridge that still has a virtual machine on it cannot be removed |
 
 ## Good to know
 
