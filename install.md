@@ -9,11 +9,9 @@
 - One or more other disks for your data.
 - A USB stick, and a network cable.
 
-The installation image (version 2.3.14 BETA) has been installed on a real computer.
-
 ## Secure Boot
 
-The image is made to start with Secure Boot on. This worked on a real computer.
+The image is made to start with Secure Boot on.
 
 - Some computers only accept it after you allow **Microsoft 3rd party UEFI CA** (the name differs per maker) in the firmware
   settings. If the stick still does not start, turn Secure Boot off.
