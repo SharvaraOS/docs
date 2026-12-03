@@ -6,10 +6,11 @@
 
 ![Updates](images/updates.webp)
 
-*System → Updates* starts with **Everything at a glance** (from version 2.3.21): one card that shows whether Sharvara, Debian, Docker and
-Caddy are up to date, with an **Update everything** button. Sharvara goes first, because a new release can change which Docker and Caddy
-versions are offered. When Sharvara has restarted, the other updates follow. Every step keeps its own confirmation, and the **Update everything** button
-appears when both Sharvara and the Debian packages have updates waiting (otherwise use the button of the one that has). Below the card each part can still be updated on its own.
+*System → Updates* starts with **Everything at a glance**: one card that shows whether Sharvara, Debian, Docker and Caddy are up to date.
+**Check for updates** on the card checks all of them in one go (from version 2.3.22; in 2.3.21 each part had its own button). When something is
+waiting, **Update everything** appears. Sharvara goes first, because a new release can change which Docker and Caddy versions are offered.
+When Sharvara has restarted, the other updates follow. Every step keeps its own confirmation. If only Sharvara has an update, the button says
+**Update Sharvara**.
 
 *System → Updates* handles two things.
 
