@@ -19,6 +19,16 @@ Virtual machines run on the NAS with KVM. Your processor must support virtualisa
 
 For Windows, select the **VirtIO drivers ISO** in the wizard; without it the Windows installer does not see the disk.
 
+### Remove an ISO
+
+Use the **Delete** button next to an ISO in the **ISO files** card. The confirmation tells you what will happen, including what the next
+sync will see: a large ISO on a small pool can be more than the limit of the Safety Engine, and the sync then waits in
+[quarantine](troubleshooting.md#the-sync-is-blocked-quarantine) until you approve it. An ISO that a VM has attached cannot be deleted;
+the message names the VM. Remove the ISO from that VM first (edit the VM while it is switched off) or delete the VM.
+
+The ISO folder can also be reached through a [share](shares.md), for example to copy ISOs in or to remove several at once. From version
+2.3.19 an ISO uploaded on this page belongs to the group *users*, so people who log in to the share can rename, overwrite and delete it.
+
 ## CPUs and memory
 
 | Setting | Meaning |

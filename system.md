@@ -22,6 +22,14 @@ While Sharvara is in BETA there is no release on the General profile yet.
 **Debian packages:** security updates can be installed automatically, without an automatic restart. Install other updates here. The
 page tells you when a restart is needed.
 
+**Docker and Caddy** (with containerd, buildx and compose) come from their own repositories. From version 2.3.20 this page only offers the
+versions that Sharvara has tested; every Sharvara release carries that list. A newer version appears after a later Sharvara update. If a
+machine already has a newer version than the tested one, nothing is changed or downgraded. The other Debian packages are not limited.
+
+**Put back:** before an update the versions of these packages are written down. If one of them changed, the page shows what changed and a
+**Put back** button (with a confirmation) that installs the earlier version again. The offer disappears by itself once the versions match.
+Putting Docker back restarts its containers.
+
 ## Network
 
 *System → Settings → Network* shows every network card with its address, speed and driver, and lets you change them. Each card (and each

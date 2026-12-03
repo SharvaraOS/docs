@@ -12,6 +12,12 @@ Normal on a new installation: your NAS makes its own certificate. Continue to th
 Administrator pages need two-step verification. Turn it on under *System → Settings → Account*. If you required a client certificate,
 administration only works on `https://<address-of-your-nas>:9787`.
 
+## A share on the ISO folder is read-only
+
+Before version 2.3.19, uploading an ISO on the Virtual machines page could leave the ISO folder with rights that only the system itself
+could write to. Update to 2.3.19 or later: the rights are repaired by themselves when the system starts, on every disk (also on the
+cache), and nothing that you set earlier is taken away. ISOs uploaded earlier become manageable through the share as well.
+
 ## Shares or apps do not start
 
 They only run when the storage pool is healthy. Check the *Storage* page.

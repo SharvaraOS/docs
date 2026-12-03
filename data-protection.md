@@ -24,10 +24,12 @@ not protect against a broken disk.
 - A disk with less than 5% free space is skipped.
 - **Browse** a snapshot and restore files **as a copy** next to the original; nothing is overwritten.
 - Manual snapshots stay until you remove them.
+- To remove several at once, tick them in the list and choose **Remove selected**. **Select all automatic** leaves the manual ones alone.
+  Removing is final: files that only exist in those snapshots cannot be recovered afterwards.
 
 ## Replication to a second Sharvara NAS
 
-On the same page. Only what changed is sent, encrypted over SSH. The second NAS needs a Btrfs folder to receive the copy. The page
+*Data protection → Replication* (until version 2.3.18 this sat at the bottom of the Snapshots page). Only what changed is sent, encrypted over SSH. The second NAS needs a Btrfs folder to receive the copy. The page
 gives you the line to add on that NAS; the key can only manage that one folder.
 
 ## Rsync
