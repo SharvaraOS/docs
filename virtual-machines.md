@@ -29,6 +29,37 @@ the message names the VM. Remove the ISO from that VM first (edit the VM while i
 The ISO folder can also be reached through a [share](shares.md), for example to copy ISOs in or to remove several at once. From version
 2.3.19 an ISO uploaded on this page belongs to the group *users*, so people who log in to the share can rename, overwrite and delete it.
 
+## Import a disk image (qcow2)
+
+From version 2.3.23 you can make a VM from a disk image of another machine, for example a VM that you saved from TrueNAS.
+
+1. Copy the `.qcow2` file into the ISO folder (`/mnt/storage/isos`) through a [share](shares.md) on that folder. The first ISO upload creates the
+   folder. Wait until the copy is done: a file that changed less than 30 seconds ago is refused.
+2. *Virtual machines* → **Add VM**, choose a template and, under **Disk**, **Import *name*.qcow2** instead of **New empty disk**. The size
+   and the installation ISO are no longer asked: the new disk is as large as the image says (rounded up to whole GiB).
+3. Show the preview and confirm. The image is converted to a new virtual disk in the background. The card **Disk imports** at the top of the
+   page shows the progress and has a **Cancel** button; the VM appears when the disk is ready. Only one import runs at a time.
+
+The image file itself is never changed or removed. There must be room for what the image holds plus 1 GiB; a compressed image can need more
+than the file takes now, and the import then stops and cleans up after itself.
+
+Only qcow2 is accepted. An image that builds on another file (a backing file, such as a snapshot chain), keeps its data in a separate file,
+is encrypted or is not really qcow2 is refused, and the message says why. For a snapshot chain, make one standalone file first with
+`qemu-img convert -O qcow2 <source> <new file>`.
+
+Three things do not come along from the old machine:
+
+- **Firmware settings.** The UEFI boot entries are not in the disk. If the VM stops at the UEFI shell, choose the same firmware as the old
+  machine under hardware. A boot loader that was only registered in UEFI has to be started by hand once: in the shell type `fs0:` and then
+  the path of the loader.
+- **The network card** gets a new MAC address, so set a fixed IP address again.
+- **VirtIO drivers for Windows.** Windows without them only starts on the disk bus **SATA**, which is the starting point for a Windows
+  template. Install the drivers and switch to VirtIO later.
+
+An import that is interrupted (for example by a restart of the NAS) leaves nothing behind: the unfinished file is removed when the NAS
+starts again. Whether the VM starts afterwards depends on the system inside the image; this was tested with an image made on the NAS itself,
+not with images from other systems.
+
 ## CPUs and memory
 
 | Setting | Meaning |

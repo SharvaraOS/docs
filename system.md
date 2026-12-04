@@ -11,6 +11,8 @@
 waiting, **Update everything** appears. Sharvara goes first, because a new release can change which Docker and Caddy versions are offered.
 When Sharvara has restarted, the other updates follow. Every step keeps its own confirmation. If only Sharvara has an update, the button says
 **Update Sharvara**.
+When everything is up to date the card only says **Everything is up to date.** (from version 2.3.23); the lines about Sharvara and about Debian,
+Docker and Caddy appear when something can be updated or has not been checked yet.
 
 *System → Updates* handles two things.
 
