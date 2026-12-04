@@ -24,6 +24,8 @@ not protect against a broken disk.
 - A disk with less than 5% free space is skipped.
 - **Browse** a snapshot and restore files **as a copy** next to the original; nothing is overwritten.
 - Manual snapshots stay until you remove them.
+- From version 2.3.24, with one or more extra pools, the page has a tab for the main pool and one for each extra pool. Taking a snapshot also takes one
+  of every extra pool. While it runs it shows in the task list in the header, like a sync or a scrub.
 - To remove several at once, tick them in the list and choose **Remove selected**. **Select all automatic** leaves the manual ones alone.
   Removing is final: files that only exist in those snapshots cannot be recovered afterwards.
 

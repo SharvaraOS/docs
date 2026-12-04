@@ -23,6 +23,36 @@ When automatic snapshots are on, Windows users find earlier versions of their fi
 Turn on **NFS** and add an export with the folder and the addresses that may use it. NFS without Kerberos trusts the network address
 only, so **export to trusted networks only**.
 
+## iSCSI (a disk for another computer)
+
+![iSCSI](images/iscsi.webp)
+
+From version 2.3.24, *Shares → iSCSI* gives another computer a disk from the NAS, over the network. The computer sees an empty disk that it formats and
+uses as if it were its own (Linux, Windows and VMware can do this). Use it when a program needs a real disk; for ordinary files an
+SMB or NFS share is simpler.
+
+- A **volume** is a file on an **extra pool**; a **target** is what the other computer connects to. You need an extra pool first
+  (*Storage → Extra pools*).
+- Choose **New iSCSI volume**. The wizard makes the volume and the target in one go: a name, the extra pool, the size (1 GiB to
+  64 TiB, and 5% of the pool always stays free), what the computer is (VMware ESXi, Windows / Linux / other, an older system with
+  512-byte blocks, or Xen), the address to listen on and the clients that may connect.
+- A target is **never open to everyone**. You name each client that may connect, by its initiator name (it looks like
+  `iqn.1991-05.com.microsoft:pc-name`; the client shows its own name).
+- **CHAP** (a user name and password) is on by default. The password is shown **once**, when it is made: write it down or enter it
+  in the client at once. You can make a new password later. Turning CHAP off is only for a network you fully control.
+- **Safe writes** is a switch per volume. It is off by default: the NAS then keeps recent writes in memory for speed. With it on,
+  every write goes to the disk first, which is safer but clearly slower.
+- The firewall has its own iSCSI service (port 3260). By default it only answers your home networks; see
+  [Firewall](system.md#firewall).
+- The wizard shows how to connect from Linux (open-iscsi), Windows (iSCSI Initiator) and VMware. A Linux computer waits 120 seconds
+  for a NAS that restarts by default; set `node.session.timeo.replacement_timeout` to 300 so it waits longer.
+- A target with a connected client cannot be changed or deleted: log the client out first. Deleting a target can keep its volumes
+  or remove them as well.
+- An extra pool that holds iSCSI volumes cannot be wiped. The volume files are in a hidden folder on the pool, which cannot be
+  shared by SMB or NFS.
+
+Do not connect the same volume to two computers at once, unless they use a file system made for that.
+
 ## Space and quotas
 
 *Shares → Space & quota* shows how full the pool, the disks and the shares are, and warns before they fill up.

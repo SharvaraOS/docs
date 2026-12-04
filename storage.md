@@ -98,7 +98,8 @@ by parity.
 - **Nightly maintenance** (02:00): a SnapRAID sync, then a check (scrub) of 8% of the data that has not been checked for 10 days or
   longer.
 - **Extra sync:** a new pool also syncs every 2 hours when files have changed. Choose *Standard* to sync only at night.
-- **Btrfs scrub:** once a month all disks are checked for damaged blocks.
+- **Btrfs scrub:** once a month all disks are checked for damaged blocks: those of the main pool and (from version 2.3.24) of every mounted extra pool. A pool
+  that is busy with something else (for example a disk replacement) is skipped, without an error.
 
 Before every sync the **Safety Engine** looks at what changed. Many deleted or changed files can mean a mistake, a missing disk or
 ransomware. By default it asks for confirmation from 50 deleted or 200 changed files, and **blocks** the sync (quarantine) from 500
@@ -135,6 +136,8 @@ always possible.
 | RAID10 | 4 or more | 1 failed disk, faster |
 | RAID1C4 | 4 or more | 3 failed disks |
 | single | 1 or more | nothing: a failed disk loses its files |
+
+Each extra pool has its own snapshots, under *Data protection → Snapshots*. It also holds the volumes of [iSCSI](shares.md#iscsi-a-disk-for-another-computer).
 
 All chosen disks are erased. An extra pool only accepts **empty disks**. A disk with old data can be emptied first with
 **Wipe disk** on the same page; see [a disk cannot be selected](troubleshooting.md#a-disk-cannot-be-selected).

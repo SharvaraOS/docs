@@ -108,6 +108,16 @@ remaining.
 | **Operator** | also operate SnapRAID and Docker |
 | **Admin** | everything; needs two-step verification |
 
+## Restart and shut down
+
+From version 2.3.24 the power button at the top right of the header (for admins) has **Restart** and **Shut down**. Both ask for confirmation, and for
+your password again, and first tell you what is running and will be interrupted: running tasks, virtual machines (they get a clean
+shutdown first, and are stopped after 90 seconds if they do not react), connected iSCSI clients and a disk replacement. Open
+connections (SMB, NFS, SSH and this dashboard) are cut and Docker containers are stopped.
+
+After **Restart** the page waits for the NAS and reloads itself when it is back, usually within one or two minutes. After
+**Shut down** the NAS stays off until somebody starts it: the power button, IPMI or Wake-on-LAN.
+
 ## Logs
 
 *System → Log* shows who changed what (a tamper-evident audit log) and the messages of the system services.
