@@ -49,7 +49,7 @@ after you confirm.
 
 ## The screen freezes in a virtual machine
 
-Only when Sharvara itself runs in a virtual machine with a **QXL** graphics card (used for SPICE screens), as can happen on
+When Sharvara itself runs in a virtual machine with a **QXL** graphics card (used for SPICE screens), as can happen on
 TrueNAS, Proxmox or virt-manager. With the QXL driver of Linux the screen could freeze, after which a restart hung and parts of
 the dashboard kept loading, while shares kept working. The kernel log then shows `[TTM] Buffer eviction failed`. This is a known
 problem in the Linux kernel ([Debian bug 1054514](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1054514)).
