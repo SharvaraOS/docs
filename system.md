@@ -59,9 +59,7 @@ The cards give up their own address; the bond gets one instead (DHCP or fixed). 
 has to pass that VLAN (tagged). The VLAN gets its own address, or none.
 
 **Bridge for virtual machines.** Tick *Bridge for virtual machines* on a card, bond or VLAN. The address of the NAS moves to the bridge.
-Not possible on wireless cards. In Hyper-V, the card of this VM must allow MAC address spoofing, otherwise the traffic of the virtual
-machines does not get through.
-
+Not possible on wireless cards. 
 **Safety net.** Changes to the network are undone if you do not confirm them: within 60 seconds, and within **180 seconds** when you
 change a bond, a VLAN or the cards in them (the connection drops briefly while the router hands out an address). That also holds when
 the NAS restarts in the meantime. At most one device can have a default gateway.
