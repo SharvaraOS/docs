@@ -79,7 +79,7 @@ A balloon VM made before version 2.3.15 stays at its minimum. Shut it down, open
 
 A VM can get a graphics card of the NAS for itself.
 
-> **Tested with one real graphics card.** So far passthrough has been tested with a GeForce GTX 1060, and with an emulated card
+> **Tested with a Nvidia 1060 GTX graphics card.** So far passthrough has been tested with a GeForce GTX 1060, and with an emulated card
 > in a virtual machine. How other cards behave is not known yet.
 
 **Before you start**
