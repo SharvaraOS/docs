@@ -18,6 +18,12 @@ A share can allow **guests** (no password). A guest opens it by its full path, f
 
 When automatic snapshots are on, Windows users find earlier versions of their files under *Properties → Previous Versions*.
 
+From version 2.3.25 the NAS shows up under **Network** in Windows File Explorer by itself (WS-Discovery, the `wsdd2` service); you can
+also type `\\<nas-name>` in the address bar. A new installation has it. An existing NAS gets it during the update to 2.3.25 when it
+can reach the internet; if that did not work, install it with `apt install wsdd2`. The firewall service **Network discovery** has to
+be open to the network the computer is on (see *System → Settings → Firewall*). In Windows the network profile must be *Private* and network
+discovery must be on.
+
 ## NFS (Linux and Unix)
 
 Turn on **NFS** and add an export with the folder and the addresses that may use it. NFS without Kerberos trusts the network address
@@ -32,7 +38,7 @@ uses as if it were its own (Linux, Windows and VMware can do this). Use it when 
 SMB or NFS share is simpler.
 
 - A **volume** is a file on an **extra pool**; a **target** is what the other computer connects to. You need an extra pool first
-  (*Storage → Extra pools*).
+  (*Storage → Extra pools*); without one, the iSCSI page says so and has a button that takes you there.
 - Choose **New iSCSI volume**. The wizard makes the volume and the target in one go: a name, the extra pool, the size (1 GiB to
   64 TiB, and 5% of the pool always stays free), what the computer is (VMware ESXi, Windows / Linux / other, an older system with
   512-byte blocks, or Xen), the address to listen on and the clients that may connect.

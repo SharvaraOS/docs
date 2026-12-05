@@ -90,8 +90,19 @@ expose the dashboard to the internet** unless you know what you are doing; use a
 
 ## Notifications
 
-*System → Settings → Notifications*: ntfy, Discord or e-mail, with quiet hours. Critical messages always come through. Turn on at
-least one channel, so you hear about disk, sync and update problems.
+*System → Settings → Notifications*: ntfy, Discord, Telegram, a webhook or e-mail, with quiet hours. Critical messages always come
+through. Turn on at least one channel, so you hear about disk, sync and update problems. Every channel has its own minimum severity and
+a button that sends a test message (save first).
+
+- **Telegram:** create a bot with @BotFather and copy its token. Send your bot a message first (or add it to your group), otherwise
+  Telegram refuses to deliver. Enter the token and the chat ID (a number; a group starts with `-`; a public channel is `@name`).
+- **Webhook:** Sharvara sends one JSON message by POST to an address you choose, for Home Assistant, Gotify, n8n or your own scripts.
+  The message has `title`, `message`, `priority` (2, 5 or 8), `severity`, `class` (the kind of event), `host` and `time`. That is
+  also the format Gotify expects (put the token in the address: `…/message?token=…`). An optional Authorization header, for example
+  `Bearer …`, is sent along. Use an IP address in the address, not a name that ends in `.local`: the NAS cannot resolve those.
+
+The bot token, the webhook address and the Authorization header are secrets: they are not shown again after saving, and they never
+appear in an error message.
 
 ## UPS
 
