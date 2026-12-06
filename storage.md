@@ -104,6 +104,8 @@ by parity.
 Before every sync the **Safety Engine** looks at what changed. Many deleted or changed files can mean a mistake, a missing disk or
 ransomware. By default it asks for confirmation from 50 deleted or 200 changed files, and **blocks** the sync (quarantine) from 500
 deleted or 2000 changed files. There are also limits as a percentage of the pool, which you can adjust.
+From version 2.3.27 new files count as well (for example renamed, encrypted copies of your files), and the check no longer
+spends its samples on videos and archives.
 
 When a sync is blocked, check first that all disks are connected.
 
