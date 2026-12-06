@@ -77,6 +77,10 @@ automatic undo), not on a real switch.
 - **Client certificate:** optionally require it for administration, on port 9787.
 - **SSH** and the **web terminal** are off by default. Both sign in with the Linux account from the first start.
 - **Allowed networks:** by default only private (home) networks can reach the NAS.
+- **Dashboard port:** the dashboard answers on port 443, with a redirect from port 80. You can move both, or turn the redirect off, for
+  example to leave ports 80 and 443 to a reverse proxy. After the change you open the dashboard on the new address
+  (`https://<address>:<port>/`) and confirm there; if you do not, the change is undone. The administration port (9787) and Dockge
+  (9788) do not move. With your own domain, the address also gets the port.
 
 Changes that could lock you out must be confirmed within a short time, otherwise they are undone.
 

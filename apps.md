@@ -37,6 +37,9 @@ The value is the port you type in the browser. You can add `https://` and a path
 *Apps → App store*: pick an app, check the folders and ports, and install. It starts right away. Missing folders are created, and
 passwords the app needs are generated and stored in its `compose.yaml`.
 
+Ports 80 and 443 belong to the dashboard by default. An app that wants them, such as a reverse proxy, can have them after you move the
+dashboard (*System → Settings → Access → Dashboard port*). Until then, give such an app other ports when you install it.
+
 Apps from the store are made by others and come from their publishers' container images.
 
 ## Your own apps with Dockge
