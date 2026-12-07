@@ -69,7 +69,7 @@ automatic undo), not on a real switch.
 
 ## Secure access
 
-*System → Settings → Access*:
+*System → Settings → Access*, in four tabs (Sign-in, Remote access, Network, Domain & certificates):
 
 - **Certificates:** import the certificate authority of your NAS to remove the browser warning.
 - **Your own domain:** with a free Let's Encrypt certificate, proven through your DNS provider, so the NAS does not have to be

@@ -20,7 +20,7 @@ None of these replaces another. A good setup has **parity**, **snapshots** and *
 *Data protection → Snapshots*. A snapshot is a read-only picture of your files at one moment. It lives on the same disks, so it does
 not protect against a broken disk.
 
-- Taken every hour. Kept by default: 24 hourly, 14 daily, 8 weekly and 6 monthly.
+- Taken every hour. By default the newest snapshot of each of the last 24 hours, 14 days, 8 weeks and 6 months is kept; a snapshot stays as long as one of these rules keeps it. An optional maximum age deletes everything older, whatever the rules say.
 - A disk with less than 5% free space is skipped.
 - **Browse** a snapshot and restore files **as a copy** next to the original; nothing is overwritten.
 - Manual snapshots stay until you remove them.
