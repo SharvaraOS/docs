@@ -57,8 +57,8 @@ Three things do not come along from the old machine:
   template. Install the drivers and switch to VirtIO later.
 
 An import that is interrupted (for example by a restart of the NAS) leaves nothing behind: the unfinished file is removed when the NAS
-starts again. Whether the VM starts afterwards depends on the system inside the image; this was tested with an image made on the NAS itself,
-not with images from other systems.
+starts again. Whether the VM starts afterwards depends on the system inside the image; it worked with an AlmaLinux (UEFI) image of
+about 155 GiB from another system, and with an image made on the NAS itself.
 
 ## CPUs and memory
 
@@ -118,6 +118,17 @@ The driver for the card is installed **inside the VM**. The NAS does not need a 
 - A VM does not start when its card is gone or no longer set aside.
 - To use the card on the NAS again: remove it from every VM, untick it under *System → GPU*, apply and restart.
 - Passthrough together with Secure Boot has not been tested.
+
+## Copy-on-write for the disk
+
+From version 2.3.34 you choose how the disk of a new VM is written, under **Advanced hardware**, **Disks**, **Copy-on-write**. It also applies
+when you import a disk image. The choice is made when the VM is created and cannot be changed afterwards.
+
+| Choice | Meaning |
+|---|---|
+| **Automatic** (default) | Off, except on a mirrored cache, where it stays on |
+| **On** | The disk has checksums: on a mirror a damaged copy is repaired from the other one. A disk that is written a lot gets fragmented and slower |
+| **Off** | Faster and no fragmentation, but no checksums: on a mirror a scrub cannot tell which copy is right after a crash |
 
 ## Network
 
