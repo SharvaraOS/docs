@@ -22,6 +22,11 @@ cache), and nothing that you set earlier is taken away. ISOs uploaded earlier be
 
 They only run when the storage pool is healthy. Check the *Storage* page.
 
+## The NAS shows under Network in Windows but does not open by its name
+
+Update to 2.3.35 or later. Then run `ipconfig /flushdns` on the Windows computer, or restart it. In the meantime you can open the NAS
+by its address, for example `\\192.168.1.10`.
+
 ## A disk cannot be selected
 
 A disk that is in use cannot be chosen; *Storage → Disks & array* lists such disks with the reason.
