@@ -66,6 +66,14 @@ This has not been tested on real hardware for this version.
 A card can also be given to a virtual machine instead; it is then no longer available to containers. See
 [GPU passthrough](virtual-machines.md#graphics-card-for-a-vm-gpu-passthrough).
 
+### Older NVIDIA cards
+
+For older NVIDIA cards that are too old for the current driver, such as Maxwell, Pascal and Volta cards (for example the GTX 1060),
+choose the profile **Legacy** under *System → GPU → Change driver profile*. This is also what AI tools like Ollama need to use such a
+card. Sharvara picks a driver that still supports the card. If a card is too old for any available driver, the change stops
+with a message and the current driver stays. Restart the NAS afterwards. Automatic never chooses Legacy, and newer cards should keep
+using the current driver.
+
 ### NVIDIA and Secure Boot
 
 With an NVIDIA card, turn Secure Boot off in the firmware (BIOS/UEFI) settings of the computer. If you want to keep Secure Boot
