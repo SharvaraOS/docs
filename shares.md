@@ -59,6 +59,36 @@ SMB or NFS share is simpler.
 
 Do not connect the same volume to two computers at once, unless they use a file system made for that.
 
+## NVMe-oF (a fast disk for another computer)
+
+From version 2.3.39, *Shares → NVMe-oF* gives another computer a disk from the NAS, over the network, like iSCSI but with less overhead and
+several queues at once (NVMe over TCP). The computer sees an empty disk that it formats and uses as its own. It pays off from 10 GbE
+and with many requests at once; on 1 GbE the network is the limit and iSCSI is just as fast. Linux is the client that has been tried;
+for Windows and VMware use iSCSI.
+
+- A **volume** is a file on an **extra pool**; a **subsystem** is what the other computer connects to. You need an extra pool first
+  (*Storage → Extra pools*) and NVMe-oF turned on at the top of the page.
+- Choose **New NVMe-oF volume**. The wizard makes the volume and the subsystem in one go: a name, the extra pool, the size (1 GiB to
+  64 TiB, and 5% of the pool always stays free), the address to listen on and the clients that may connect. The file only takes space
+  when the client writes, and it cannot be made smaller later.
+- A subsystem is **never open to everyone**. You name each client that may connect, by its host name (it looks like
+  `nqn.2014-08.org.nvmexpress:uuid:…`; on a Linux client it is in `/etc/nvme/hostnqn`).
+- **Authentication** (a key per client) is on by default and cannot be turned off for an address outside your home networks. The key is
+  shown **once**, when it is made: write it down or give it to the client at once. You can make a new key later.
+- The result screen shows the commands to connect from Linux (`nvme-cli`): `nvme discover`, then `nvme connect` with the key. The new disk
+  shows up as `/dev/nvmeXnY`; put a file system on it the first time.
+- The firewall has its own NVMe-oF service (port 4420). By default it only answers your home networks; see [Firewall](system.md#firewall).
+- **Removing a client** from a subsystem, or renewing its key and choosing to disconnect, ends the connections of that subsystem for a
+  moment: the clients that are still allowed connect again by themselves. The NAS cannot see which client uses which subsystem, so when any client
+  is connected to the address, you have to tick the box to go on anyway, **before** you choose the action. A client that has the disk mounted
+  loses it.
+- Turning NVMe-oF off, changing the addresses or deleting a subsystem with clients connected asks for the same box.
+- If the NAS restarts while the disk is mounted on the client, the client normally waits and connects again by itself, within about ten
+  minutes. The safest way is to unmount it before restarting the NAS.
+- An extra pool that holds NVMe-oF volumes cannot be wiped, and a volume cannot be deleted while its pool is not mounted.
+
+Do not connect the same volume to two computers at once, unless they use a file system made for that.
+
 ## Space and quotas
 
 *Shares → Space & quota* shows how full the pool, the disks and the shares are, and warns before they fill up.
