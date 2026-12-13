@@ -45,7 +45,7 @@ Apps from the store are made by others and come from their publishers' container
 ### Good to know about some apps
 
 - **Ollama and Open WebUI** (category AI, from version 2.3.43): run AI language models on your own NAS. The first account you create in Open WebUI
-  becomes the administrator; others must be approved by you. Pick and download models in Open WebUI under *Admin → Settings → Models*. A model is
+  becomes the administrator. Pick and download models in Open WebUI under *Admin → Settings → Models*. A model is
   several GB. A graphics card makes answers much faster ([Graphics cards](#graphics-cards)); without one the processor does the work, slowly. Ollama
   itself has no login, so it is not opened to the network.
 - **Stirling PDF** (from version 2.3.43): log in as `admin`. The password is in the app's `compose.yaml`, and you must change it at your first login.
@@ -53,8 +53,7 @@ Apps from the store are made by others and come from their publishers' container
   that HTTPS is not used, or put a reverse proxy with a certificate in front of it.
 - **Linkwarden** (from version 2.3.43): open it with the address of the NAS and port 3005. The address in `NEXTAUTH_URL` in `compose.yaml` must match
   the address you use, otherwise logging in fails.
-- **BentoPDF** (from version 2.3.43): your files are handled in your own browser and nothing is stored on the NAS. Converting Office files only works
-  over HTTPS.
+- **BentoPDF** (from version 2.3.43): your files are handled in your own browser and nothing is stored on the NAS.
 
 ## Your own apps with Dockge
 
