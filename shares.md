@@ -61,6 +61,8 @@ Do not connect the same volume to two computers at once, unless they use a file 
 
 ## NVMe-oF (a fast disk for another computer)
 
+![NVMe-oF](images/nvme-of.webp)
+
 From version 2.3.39, *Shares → NVMe-oF* gives another computer a disk from the NAS, over the network, like iSCSI but with less overhead and
 several queues at once (NVMe over TCP). The computer sees an empty disk that it formats and uses as its own. It pays off from 10 GbE
 and with many requests at once; on 1 GbE the network is the limit and iSCSI is just as fast. Linux is the client that has been tried;
