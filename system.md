@@ -12,7 +12,8 @@ waiting, **Update everything** appears. Sharvara goes first, because a new relea
 When Sharvara has restarted, the other updates follow. Every step keeps its own confirmation. If only Sharvara has an update, the button says
 **Update Sharvara**.
 When everything is up to date the card only says **Everything is up to date.** (from version 2.3.23); the lines about Sharvara and about Debian,
-Docker and Caddy appear when something can be updated or has not been checked yet.
+Docker and Caddy appear when something can be updated or has not been checked yet. The list of Debian packages is folded away under
+**Package list**, and **Update history** opens the history on its own page (from version 2.3.42).
 
 *System → Updates* handles two things.
 
@@ -22,10 +23,10 @@ version is put back. Choose an update profile:
 | Profile | Offers |
 |---|---|
 | **General** | Tested versions. Few problems expected. |
-| **Early adopter** | New features sooner, including BETA versions. Used by new installations of a BETA image. |
+| **Early adopter** | New features sooner, including release candidates. Used by new installations. |
 | **Developer** | Versions still being built. Only for testing. |
 
-While Sharvara is in BETA there is no release on the General profile yet.
+While Sharvara is a release candidate there is no release on the General profile yet.
 
 **Debian packages:** security updates can be installed automatically, without an automatic restart. Install other updates here. The
 page tells you when a restart is needed.

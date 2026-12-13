@@ -77,7 +77,7 @@ Good to know:
 ![Cache and Mover](images/cache.webp)
 
 Add a cache disk on *Storage → Cache & Mover*, after you have at least one data disk. With one cache disk there is **no
-redundancy**: files that have not been copied yet are lost if it fails. Use two or more disks for a mirror.
+redundancy**: files that have not been copied yet are lost if it fails. Use two or more disks for a mirror. The cache card lists every disk of a mirror (from version 2.3.42).
 
 The **Mover** copies files from the cache to the data disks:
 
