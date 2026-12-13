@@ -10,7 +10,7 @@
 **Check for updates** on the card checks all of them in one go (from version 2.3.22; in 2.3.21 each part had its own button). When something is
 waiting, **Update everything** appears. Sharvara goes first, because a new release can change which Docker and Caddy versions are offered.
 When Sharvara has restarted, the other updates follow. Every step keeps its own confirmation. If only Sharvara has an update, the button says
-**Update Sharvara**.
+**Update Sharvara**. One press on that button downloads the update and opens the confirmation for installing it (from version 2.3.43).
 When everything is up to date the card only says **Everything is up to date.** (from version 2.3.23); the lines about Sharvara and about Debian,
 Docker and Caddy appear when something can be updated or has not been checked yet. The list of Debian packages is folded away under
 **Package list**, and **Update history** opens the history on its own page (from version 2.3.42).
@@ -90,7 +90,9 @@ Changes that could lock you out must be confirmed within a short time, otherwise
 ![Firewall](images/firewall.webp)
 
 *System → Settings → Firewall*. The firewall is **on** by default: only the allowed networks can connect. You can open or close single
-services and add your own rules. Opening a service to everybody exposes it to the internet if your router lets it through. **Do not
+services and add your own rules. The page has tabs: **Services**, **Plugins** (only when a plugin adds its own interface), **Your own rules** and
+**Listening**, which shows what accepts connections now and who can reach it (from version 2.3.43). The switch on top, the state and the **Apply** and
+**Cancel** buttons stay visible on every tab. Opening a service to everybody exposes it to the internet if your router lets it through. **Do not
 expose the dashboard to the internet** unless you know what you are doing; use a VPN instead.
 
 ## Notifications

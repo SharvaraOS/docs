@@ -2,7 +2,7 @@
 
 # Sharvara NAS OS documentation
 
-How to install and use Sharvara NAS OS. **Applies to version 2.3.42 RC.**
+How to install and use Sharvara NAS OS. **Applies to version 2.3.43 RC.**
 
 > **Release candidate.** This version is nearly final, but it can still contain errors. Keep backups of everything you cannot
 > afford to lose. **Parity and snapshots are not a backup** of a whole machine: also keep a copy
