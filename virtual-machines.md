@@ -86,16 +86,16 @@ A VM can get a graphics card of the NAS for itself.
   or move another card. Restart once after updating to 2.3.16 or later before you change hardware. A USB network card already has a
   name based on its MAC address; wireless cards are not covered. This has been tested in a virtual machine, not on real hardware:
   have a monitor and keyboard at hand.
-- A card that is set aside is no longer available to the NAS itself and to its apps (containers).
-- If it is the card that shows the screen of the NAS, the NAS has no picture on it any more, also not when something is wrong.
+- A card that is reserved for virtual machines is no longer available to the NAS itself and to its apps (containers).
+- If it is the card that provides the local video output of the NAS, the NAS has no picture on it any more once the card is reserved, also not when something is wrong.
   With built-in graphics in the processor, make that the primary display in the firmware.
 
 **Steps**
 
 1. *System → GPU*, under **Graphics cards for virtual machines**: tick the card, view the preview and apply. All functions of the
-   card, such as its sound output, are set aside together.
+   card, such as its sound output, are reserved together.
 2. Wait until the progress shows that the operation is done (a minute or two: the boot files are rebuilt), then restart the NAS.
-   The card then shows **Set aside for virtual machines**.
+   The card then shows **Reserved for virtual machines**. Until the restart it shows **Reserved after the next restart**.
 3. Add a VM, or shut one down and open **Edit**, and tick the card under **GPU**. A modern card works best with machine type q35
    and UEFI.
 
@@ -110,9 +110,9 @@ The driver for the card is installed **inside the VM**. The NAS does not need a 
 
 - A VM with a graphics card has fixed memory, and can have at most 4 cards.
 - One card can belong to several VMs, but only one of them can run at a time.
-- Some cards cannot be set aside, for example graphics built into some processors, or a card that shares an IOMMU group with
-  another device. The page says why; another slot on the motherboard can help in the second case.
-- A VM does not start when its card is gone or no longer set aside.
+- Some cards cannot be reserved, for example graphics built into some processors, or a card that shares an IOMMU group with
+  another device. The page says why and names the other device; another PCIe slot on the motherboard can help in the second case.
+- A VM does not start when its card is gone or no longer reserved.
 - To use the card on the NAS again: remove it from every VM, untick it under *System → GPU*, apply and restart.
 - Passthrough together with Secure Boot has not been tested.
 
