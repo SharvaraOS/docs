@@ -136,7 +136,14 @@ your password again, and first tell you what is running and will be interrupted:
 shutdown first, and are stopped after 90 seconds if they do not react), connected iSCSI clients and a disk replacement. Open
 connections (SMB, NFS, SSH and this dashboard) are cut and Docker containers are stopped.
 
-After **Restart** the page waits for the NAS and reloads itself when it is back, usually within one or two minutes. After
+From version 2.3.46 the console shows the services that are being stopped instead of a splash screen, so you can see what the NAS is
+still waiting for. The boot option `plymouth.shutdown=1` brings the splash screen at shutdown back. The NAS no longer waits half a
+minute for a lock held by virtual machines before it starts shutting down. Docker stops its containers itself, together; a container
+that does not react is stopped after its own stop timeout (10 seconds unless the app sets another one). Restarting Docker itself
+restarts the containers too.
+
+After **Restart** the page waits for the NAS and reloads itself when it is back, usually within one or two minutes. The dashboard is
+reachable before Docker has finished starting; the Docker page says *starting…* until then. After
 **Shut down** the NAS stays off until somebody starts it: the power button, IPMI or Wake-on-LAN.
 
 ## Logs

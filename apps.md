@@ -30,6 +30,13 @@ services:
 The value is the port you type in the browser. You can add `https://` and a path (`"https://8443"`, `"32400/web"`), or use
 `"none"` to show no link.
 
+## Apps with several containers
+
+From version 2.3.46 an app that consists of several containers, such as Immich (server, machine learning, cache and database), is
+one card. It shows how many of its containers are running and has the app's **Open** buttons, **Update available** and **Remove** for
+the whole app. Click the card to see the containers inside, each with its own buttons for start, stop, restart, logs and graphics
+card. An app with one container, and a container that does not belong to a stack, keeps its own card.
+
 ## App store
 
 ![App store](images/app-store.webp)
@@ -82,6 +89,13 @@ turns the daily look off; **Check now** keeps working.
 - The notification is of type *info*. The channels in *Notifications* send from *warning* upward by default, so lower the minimum
   severity of a channel if you want to hear about app updates there. Without that you find them in the notification list in the
   dashboard.
+
+## Cleaning up Docker
+
+*Apps → Manage → Maintenance* first shows what can be cleaned up: stopped containers and unused images. From version 2.3.46 it also
+shows the size of Docker's **build cache**, temporary data from building images, and a tick box to clear it as well. Only the
+cache goes: images, containers, volumes and your data stay. An app that is built on the NAS is built again on its next update, which
+then takes longer. On one NAS a build cache of 14 GB added about 45 seconds to the start of Docker.
 
 ## Where app data lives
 
