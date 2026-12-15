@@ -54,6 +54,10 @@ Apps from the store are made by others and come from their publishers' container
 - **Linkwarden** (from version 2.3.43): open it with the address of the NAS and port 3005. The address in `NEXTAUTH_URL` in `compose.yaml` must match
   the address you use, otherwise logging in fails.
 - **BentoPDF** (from version 2.3.43): your files are handled in your own browser and nothing is stored on the NAS.
+- **PhotoPrism** (category photos, from version 2.3.45): browse and search your photos and videos, with face and object recognition. Log in as `admin`;
+  the password is in the app's `compose.yaml`. Your photos stay in the library folder as they are; PhotoPrism keeps its own index, thumbnails and
+  database (MariaDB, not opened to the network) in the configuration folder. The first indexing of a big library can take hours, so give the NAS enough
+  memory and swap (4 GB in total at least). Use *Library → Index* in PhotoPrism to start it. Use either PhotoPrism or Immich for the same photos, not both on one folder.
 
 ## Your own apps with Dockge
 
@@ -65,6 +69,20 @@ for its own account the first time.
 *Apps → Updates*: **Check** fetches new versions without restarting anything. **Update** takes a snapshot of your disks and restarts
 only what changed. Apps pinned to a major version only update within that version.
 
+**Daily look (from version 2.3.45):** once a day (early in the morning) the NAS asks the registries whether an app has a newer
+version. It only asks which version a tag points to now; nothing is downloaded, restarted or updated. An app with a newer version
+shows **Update available** on its card and under *Updates*, and you get one notification per new version (it is not repeated every
+day). You then press **Check** and **Update** yourself. **Check now** does the same right away. The switch at the top of *Updates*
+turns the daily look off; **Check now** keeps working.
+
+- The look is anonymous and only covers apps from a public registry. An image that needs a sign-in, an image built on the NAS and
+  an image pinned to a digest (`name@sha256:…`) cannot be compared; the page says how many images could not be looked at.
+- The look compares with the image a container is **running**, not with what is stored on the NAS. An update you fetched with
+  **Check** but have not installed yet keeps showing **Update available**.
+- The notification is of type *info*. The channels in *Notifications* send from *warning* upward by default, so lower the minimum
+  severity of a channel if you want to hear about app updates there. Without that you find them in the notification list in the
+  dashboard.
+
 ## Where app data lives
 
 By default app data is kept in a folder in the pool and stays on the cache. You can choose an extra pool for new apps, and you can
@@ -75,6 +93,22 @@ dump.
 
 A graphics card (Intel, AMD or NVIDIA) can be given to a container when installing or later. *System → GPU* shows what was found.
 This has not been tested on real hardware for this version.
+
+The GPU choice on an app card (and in the install dialog) only appears for apps that can use a card, and only offers the makes that
+app works with. Which apps those are is decided by Sharvara; an app it does not know can still be given a card from its compose file.
+
+| App | NVIDIA | Intel | AMD | What Sharvara changes |
+|---|---|---|---|---|
+| Jellyfin, Plex, Emby, Tdarr node, Unmanic, HandBrake, ErsatzTV, Stash, Frigate | yes | yes | yes | Hands over the card. You still switch hardware acceleration on in the app itself. |
+| Immich (machine learning) (from version 2.3.45) | yes | yes | yes | Hands over the card **and** uses the build of the image for that make (`-cuda`, `-openvino`, `-rocm`). |
+| Ollama (from version 2.3.45) | yes | no | yes | NVIDIA uses the normal image. AMD uses the `rocm` image and also hands over `/dev/kfd`. Intel is not supported by Ollama. |
+
+Taking the card away puts the app's own image back. Switching the make can mean a download of several GB: the card then shows
+the progress and the app restarts when the new image is there. The compose file you or the store wrote is never changed; the
+card and the other image are in a separate override file next to it.
+
+Only the NVIDIA route of these has been tried on real hardware. The Intel (OpenVINO) and AMD (ROCm) builds follow the
+documentation of the projects and have not been tested on a real card.
 
 A card can also be given to a virtual machine instead; it is then no longer available to containers. See
 [GPU passthrough](virtual-machines.md#graphics-card-for-a-vm-gpu-passthrough).

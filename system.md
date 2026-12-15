@@ -101,6 +101,9 @@ expose the dashboard to the internet** unless you know what you are doing; use a
 through. Turn on at least one channel, so you hear about disk, sync and update problems. Every channel has its own minimum severity and
 a button that sends a test message (save first).
 
+New versions of apps (from version 2.3.45) are announced as *info*: by default a channel only sends *warning* and higher, so lower the
+minimum severity of a channel to receive them there. They always appear in the notification list in the dashboard.
+
 - **Telegram:** create a bot with @BotFather and copy its token. Send your bot a message first (or add it to your group), otherwise
   Telegram refuses to deliver. Enter the token and the chat ID (a number; a group starts with `-`; a public channel is `@name`).
 - **Webhook:** Sharvara sends one JSON message by POST to an address you choose, for Home Assistant, Gotify, n8n or your own scripts.
