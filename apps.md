@@ -49,6 +49,18 @@ dashboard (*System → Settings → Access → Dashboard port*). Until then, giv
 
 Apps from the store are made by others and come from their publishers' container images.
 
+### Settings of an app
+
+From version 2.3.47 some apps have a **Settings** button on their card, so you can change values after installing without editing
+files. For now that is ngrok. The button appears for apps installed from 2.3.47 on, and only for administrators. A secret such as a
+token is not shown again after saving. Saving restarts the app.
+
+**ngrok** gives an app on your NAS a public web address, without opening a port in your router. Install it from the app store, open
+**Settings**, fill in your authtoken (from [dashboard.ngrok.com](https://dashboard.ngrok.com)), add a row with a name and the port of
+the app (your own address is optional), confirm and save. Anyone who knows the address can reach the app, from anywhere, so only do
+this for an app with its own login. The dashboard and other system ports are refused. Remove the row to close the address again.
+An ngrok installed before 2.3.47 has no button: remove it and install it again, or edit its files by hand.
+
 ### Good to know about some apps
 
 - **Ollama and Open WebUI** (category AI, from version 2.3.43): run AI language models on your own NAS. The first account you create in Open WebUI

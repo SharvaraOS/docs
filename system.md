@@ -28,8 +28,10 @@ version is put back. Choose an update profile:
 
 While Sharvara is a release candidate there is no release on the General profile yet.
 
-**Debian packages:** security updates can be installed automatically, without an automatic restart. Install other updates here. The
-page tells you when a restart is needed.
+**Debian packages:** security updates can be installed automatically, without an automatic restart. Install other updates here. From
+version 2.3.47, **Update everything** also installs new kernels and other new packages that an update needs; it never removes packages.
+**Full upgrade** may remove packages when an update requires that. The page tells you when a restart is needed; a new kernel is used
+after that restart.
 
 **Docker and Caddy** (with containerd, buildx and compose) come from their own repositories. From version 2.3.20 this page only offers the
 versions that Sharvara has tested; every Sharvara release carries that list. A newer version appears after a later Sharvara update. If a
