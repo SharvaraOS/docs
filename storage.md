@@ -96,7 +96,7 @@ by parity.
 *Storage → Integrity & maintenance*:
 
 - **Nightly maintenance** (02:00): a SnapRAID sync, then a check (scrub) of 8% of the data that has not been checked for 10 days or
-  longer.
+  longer. If the NAS was off at 02:00, it runs once after the next start.
 - **Extra sync:** a new pool also syncs every 2 hours when files have changed. Choose *Standard* to sync only at night.
 - **Btrfs scrub:** once a month all disks are checked for damaged blocks: those of the main pool and (from version 2.3.24) of every mounted extra pool. A pool
   that is busy with something else (for example a disk replacement) is skipped, without an error.
@@ -111,6 +111,23 @@ When a sync is blocked, check first that all disks are connected.
 
 - **You made the changes yourself:** approve the sync once.
 - **You did not:** do **not** sync. The parity is still unchanged, so deleted and changed files can be restored from it.
+
+## Disk self-tests
+
+A self-test is a check that a disk runs on itself. It does not change your files.
+
+- **Schedule** (from version 2.3.48): a short test every night at 02:00, and a long test once a month, each disk on its own day.
+- **Results:** on the *Storage* page, open **Details per disk**. Each disk shows its last test and its last long test, and the
+  progress while a test is running.
+- **By hand:** **Short test** takes a few minutes, **Long test** takes hours. **Stop test** ends a running test; some disks do not
+  accept it. Accounts with the viewer role cannot start or stop tests.
+- **Messages:** you are told when a test finds errors and when a disk has had no successful test for a week. A passed long test is
+  noted as information.
+- **Stuck tests:** a test that was cut off, for example by a power cut, can stay listed as busy. The disk then skips its scheduled
+  tests. Sharvara notices this and clears it after a few hours.
+
+A long test can take much longer than the disk says, especially while the NAS is in use. A restart or power cut ends it. Some
+disks, among them many NVMe drives, keep no self-test log.
 
 ## Replace a disk
 
