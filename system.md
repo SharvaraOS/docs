@@ -94,7 +94,9 @@ Changes that could lock you out must be confirmed within a short time, otherwise
 *System → Settings → Firewall*. The firewall is **on** by default: only the allowed networks can connect. You can open or close single
 services and add your own rules. The page has tabs: **Services**, **Plugins** (only when a plugin adds its own interface), **Your own rules** and
 **Listening**, which shows what accepts connections now and who can reach it (from version 2.3.43). The switch on top, the state and the **Apply** and
-**Cancel** buttons stay visible on every tab. Opening a service to everybody exposes it to the internet if your router lets it through. **Do not
+**Cancel** buttons stay visible on every tab. A rule of your own also ends connections that are open at that moment, and it applies to ports
+that containers publish; containers and virtual machines on this machine are not affected by your rules, and neither is traffic that the NAS
+starts itself (from version 2.3.51). If the saved firewall settings are damaged, the default firewall is loaded after a restart. Opening a service to everybody exposes it to the internet if your router lets it through. **Do not
 expose the dashboard to the internet** unless you know what you are doing; use a VPN instead.
 
 ## Notifications

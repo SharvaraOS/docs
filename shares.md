@@ -31,7 +31,10 @@ A share can keep the files that are deleted over SMB, so they can be put back. I
 - Deleted files go to a folder per user. After the retention time (30 days by default, adjustable) they are removed automatically.
 - Together, the recycle bins of a pool stay below half of the pool's size.
 - *Shares → Recycle bin* shows the files per share and user. You can restore a file to its original place, delete it for good or empty the bin.
-  A restored file never replaces an existing one: it gets a different name.
+  A restored file never replaces an existing one: it gets a different name. Restoring a whole user folder first shows where the files will
+  go; a folder that no longer exists is made again with the owner and rights of the folder above it (from version 2.3.51).
+- Deleting for good and emptying a bin show what will be removed first and ask for your password again when your session is not recent
+  (from version 2.3.51).
 - Temporary files, thumbnails and similar leftovers are not kept.
 - Windows may ask "Do you want to permanently delete this file?" when you delete over the network. That is normal for a network
   share. The file does end up in the recycle bin of Sharvara.
