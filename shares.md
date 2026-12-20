@@ -24,6 +24,20 @@ can reach the internet; if that did not work, install it with `apt install wsdd2
 be open to the network the computer is on (see *System → Settings → Firewall*). In Windows the network profile must be *Private* and network
 discovery must be on.
 
+## Recycle bin (SMB)
+
+A share can keep the files that are deleted over SMB, so they can be put back. It is **off by default** and is turned on per share.
+
+- Deleted files go to a folder per user. After the retention time (30 days by default, adjustable) they are removed automatically.
+- Together, the recycle bins of a pool stay below half of the pool's size.
+- *Shares → Recycle bin* shows the files per share and user. You can restore a file to its original place, delete it for good or empty the bin.
+  A restored file never replaces an existing one: it gets a different name.
+- Temporary files, thumbnails and similar leftovers are not kept.
+- Windows may ask "Do you want to permanently delete this file?" when you delete over the network. That is normal for a network
+  share. The file does end up in the recycle bin of Sharvara.
+- The recycle bin only applies to SMB. NFS, iSCSI and NVMe-oF do not use it, and rsync and cloud tasks leave it out.
+- Files in the recycle bin still take up space on the pool.
+
 ## NFS (Linux and Unix)
 
 Turn on **NFS** and add an export with the folder and the addresses that may use it. NFS without Kerberos trusts the network address

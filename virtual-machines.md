@@ -15,6 +15,7 @@ Virtual machines run on the NAS with KVM. Your processor must support virtualisa
 3. Set [CPUs and memory](#cpus-and-memory) and the size of the virtual disk. The disk only takes space as the VM writes.
 4. Choose where the disk goes. An **extra pool** is better suited than the main pool: parity only protects a virtual disk after a
    sync, and a VM changes its disk all the time.
+   A VM can have up to 16 virtual disks.
 5. Start the VM and open the **console** in the browser. Allow pop-ups for the address of your NAS.
 
 For Windows, select the **VirtIO drivers ISO** in the wizard; without it the Windows installer does not see the disk.
