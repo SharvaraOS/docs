@@ -4,8 +4,8 @@
 
 How to install and use Sharvara NAS OS. **Applies to version 2.3.50 RC.**
 
-> **Release candidate.** This version is nearly final, but it can still contain errors. Keep backups of everything you cannot
-> afford to lose. **Parity and snapshots are not a backup** of a whole machine: also keep a copy
+> **This pre-release build is feature-complete but may still contain undiscovered issues.** Maintain up-to-date backups of all
+> critical data before upgrading. **Parity and snapshots are not a backup** of a whole machine: also keep a copy
 > somewhere else.
 
 ## Contents
