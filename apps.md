@@ -53,7 +53,8 @@ Apps from the store are made by others and come from their publishers' container
 
 From version 2.3.47 some apps have a **Settings** button on their card, so you can change values after installing without editing
 files. For now that is ngrok. The button appears for apps installed from 2.3.47 on, and only for administrators. A secret such as a
-token is not shown again after saving. Saving restarts the app.
+token is not shown again after saving. Saving restarts the app. From version 2.3.52, giving an app a public address or token asks for your
+password again if you have not entered it recently, and replaced secret values are not kept.
 
 **ngrok** gives an app on your NAS a public web address, without opening a port in your router. Install it from the app store, open
 **Settings**, fill in your authtoken (from [dashboard.ngrok.com](https://dashboard.ngrok.com)), add a row with a name and the port of

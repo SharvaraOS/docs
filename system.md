@@ -22,11 +22,13 @@ version is put back. Choose an update profile:
 
 | Profile | Offers |
 |---|---|
-| **General** | Tested versions. Few problems expected. |
-| **Early adopter** | New features sooner, including release candidates. Used by new installations. |
+| **General** | Stable releases. The default. |
+| **Early adopter** | New features sooner, including release candidates. |
 | **Developer** | Versions still being built. Only for testing. |
 
-While Sharvara is a release candidate there is no release on the General profile yet.
+Version 2.3.52 is the first stable release. A NAS on **Early adopter** moves to **General** once when it updates to it; to keep receiving
+release candidates, select **Early adopter** again. An installation from the 2.3.48 release candidate ISO starts on Early adopter and
+moves with that same update.
 
 **Debian packages:** security updates can be installed automatically, without an automatic restart. Install other updates here. From
 version 2.3.47, **Update everything** also installs new kernels and other new packages that an update needs; it never removes packages.
@@ -85,7 +87,8 @@ automatic undo), not on a real switch.
   (`https://<address>:<port>/`) and confirm there; if you do not, the change is undone. The administration port (9787) and Dockge
   (9788) do not move. With your own domain, the address also gets the port.
 
-Changes that could lock you out must be confirmed within a short time, otherwise they are undone.
+Changes that could lock you out must be confirmed within a short time, otherwise they are undone. From version 2.3.52 **Confirm** becomes
+available once the new settings are active, for network, firewall, access and domain changes.
 
 ## Firewall
 
@@ -96,7 +99,9 @@ services and add your own rules. The page has tabs: **Services**, **Plugins** (o
 **Listening**, which shows what accepts connections now and who can reach it (from version 2.3.43). The switch on top, the state and the **Apply** and
 **Cancel** buttons stay visible on every tab. A rule of your own also ends connections that are open at that moment, and it applies to ports
 that containers publish; containers and virtual machines on this machine are not affected by your rules, and neither is traffic that the NAS
-starts itself (from version 2.3.51). If the saved firewall settings are damaged, the default firewall is loaded after a restart. Opening a service to everybody exposes it to the internet if your router lets it through. **Do not
+starts itself (from version 2.3.51). If the saved firewall settings are damaged, the default firewall is loaded after a restart. Opening a service to everybody exposes it to the internet if your router lets it through. From version 2.3.52, switching the
+firewall off, opening a service to everybody or letting in an address from outside your home network asks for your password again if you
+have not entered it recently. **Do not
 expose the dashboard to the internet** unless you know what you are doing; use a VPN instead.
 
 ## Notifications
