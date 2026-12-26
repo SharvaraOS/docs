@@ -86,13 +86,13 @@ for its own account the first time.
 
 ## Updates
 
-*Apps → Updates*: **Check** fetches new versions without restarting anything. **Update** takes a snapshot of your disks and restarts
+*Apps → Updates*: **Download updates** (called **Check for updates** before version 2.3.54) fetches new versions without restarting anything. **Update** takes a snapshot of your disks and restarts
 only what changed. Apps pinned to a major version only update within that version.
 
 **Daily look (from version 2.3.45):** once a day (early in the morning) the NAS asks the registries whether an app has a newer
 version. It only asks which version a tag points to now; nothing is downloaded, restarted or updated. An app with a newer version
 shows **Update available** on its card and under *Updates*, and you get one notification per new version (it is not repeated every
-day). You then press **Check** and **Update** yourself. **Check now** does the same right away. The switch at the top of *Updates*
+day). You then press **Download updates** and **Update** yourself. **Check now** does the same right away. The switch at the top of *Updates*
 turns the daily look off; **Check now** keeps working.
 
 - The look is anonymous and only covers apps from a public registry. An image that needs a sign-in, an image built on the NAS and

@@ -98,6 +98,9 @@ by parity.
 - **Nightly maintenance** (02:00): a SnapRAID sync, then a check (scrub) of 8% of the data that has not been checked for 10 days or
   longer. If the NAS was off at 02:00, it runs once after the next start.
 - **Extra sync:** a new pool also syncs every 2 hours when files have changed. Choose *Standard* to sync only at night.
+- From version 2.3.54 the nightly maintenance shows in the task list in the header while it runs, and so does an extra sync that
+  has something to synchronise. A scheduled run that starts while another SnapRAID task is busy (for example a sync you started
+  yourself) is skipped, not reported as failed.
 - **Btrfs scrub:** once a month all disks are checked for damaged blocks: those of the main pool and (from version 2.3.24) of every mounted extra pool. A pool
   that is busy with something else (for example a disk replacement) is skipped, without an error.
 
