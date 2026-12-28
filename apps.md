@@ -98,7 +98,7 @@ turns the daily look off; **Check now** keeps working.
 - The look is anonymous and only covers apps from a public registry. An image that needs a sign-in, an image built on the NAS and
   an image pinned to a digest (`name@sha256:…`) cannot be compared; the page says how many images could not be looked at.
 - The look compares with the image a container is **running**, not with what is stored on the NAS. An update you fetched with
-  **Check** but have not installed yet keeps showing **Update available**.
+  **Download updates** but have not installed yet keeps showing **Update available**.
 - The notification is of type *info*. The channels in *Notifications* send from *warning* upward by default, so lower the minimum
   severity of a channel if you want to hear about app updates there. Without that you find them in the notification list in the
   dashboard.
