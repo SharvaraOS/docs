@@ -115,13 +115,26 @@ When a sync is blocked, check first that all disks are connected.
 - **You made the changes yourself:** approve the sync once.
 - **You did not:** do **not** sync. The parity is still unchanged, so deleted and changed files can be restored from it.
 
+## One disk in a window
+
+*From version 2.3.56.*
+
+Click a disk, anywhere its name shows, to open its window. It shows the model, serial number, size, health and temperature of the
+disk and holds its self-test. Administrators also set its spindown there. A sleeping disk shows as **asleep**; its temperature
+is then the last one measured, with the time.
+
+*Storage → Disk settings* (administrators) lists all disks in one table, with a **Settings** button for each.
+
+For a **SAS** disk the window also has **Connection (SAS)**: the speed of the link and its error counters. Counters that keep
+rising can point to a bad cable or drive bay. A number that stays the same is from earlier.
+
 ## Disk self-tests
 
 A self-test is a check that a disk runs on itself. It does not change your files.
 
 - **Schedule** (from version 2.3.48): a short test every night at 02:00, and a long test once a month, each disk on its own day.
-- **Results:** on the *Storage* page, open **Details per disk**. Each disk shows its last test and its last long test, and the
-  progress while a test is running.
+- **Results:** open the window of the disk. It shows the last test and the last long test, and the progress while a test is
+  running.
 - **By hand:** **Short test** takes a few minutes, **Long test** takes hours. **Stop test** ends a running test; some disks do not
   accept it. Accounts with the viewer role cannot start or stop tests.
 - **Messages:** you are told when a test finds errors and when a disk has had no successful test for a week. A passed long test is
@@ -136,8 +149,9 @@ disks, among them many NVMe drives, keep no self-test log.
 
 *From version 2.3.55.*
 
-On *Storage → Disks & array* you can let a spinning SATA disk stop after 15, 30, 60 or 120 minutes without use. The default is
-never. **Sleep now** stops it at once. The first access afterwards takes a few seconds.
+In the window of a disk you can let a spinning SATA disk stop after 15, 30, 60 or 120 minutes without use. The default is
+never. **Sleep now** stops it at once and does not change the setting. The first access afterwards takes a few seconds.
+*Storage → Disk settings* shows the setting of every disk.
 
 - SAS disks, disks behind a SAS controller, SSDs, NVMe and USB disks and the system disk are not included.
 - Disks of an extra pool that running apps or virtual machines use are not included either. Once they are stopped, the
@@ -145,7 +159,7 @@ never. **Sleep now** stops it at once. The first access afterwards takes a few s
 - A disk that apps or the write cache use all the time does not come to rest. If you download or move a lot of files, leave
   the cache disks on never.
 - Around the nightly self-test the disks are woken, so that the tests keep running.
-- The card shows how often a disk woke up in the last 24 hours. Waking very often wears a disk; choose a longer time then.
+- The window shows how often a disk woke up in the last 24 hours. Waking very often wears a disk; choose a longer time then.
 
 ## Replace a disk
 
