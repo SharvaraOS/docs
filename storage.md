@@ -132,6 +132,21 @@ A self-test is a check that a disk runs on itself. It does not change your files
 A long test can take much longer than the disk says, especially while the NAS is in use. A restart or power cut ends it. Some
 disks, among them many NVMe drives, keep no self-test log.
 
+## Disk spindown
+
+*From version 2.3.55.*
+
+On *Storage → Disks & array* you can let a spinning SATA disk stop after 15, 30, 60 or 120 minutes without use. The default is
+never. **Sleep now** stops it at once. The first access afterwards takes a few seconds.
+
+- SAS disks, disks behind a SAS controller, SSDs, NVMe and USB disks and the system disk are not included.
+- Disks of an extra pool that running apps or virtual machines use are not included either. Once they are stopped, the
+  choice is available again.
+- A disk that apps or the write cache use all the time does not come to rest. If you download or move a lot of files, leave
+  the cache disks on never.
+- Around the nightly self-test the disks are woken, so that the tests keep running.
+- The card shows how often a disk woke up in the last 24 hours. Waking very often wears a disk; choose a longer time then.
+
 ## Replace a disk
 
 Choose the disk on *Storage → Disks & array* and start the replacement.

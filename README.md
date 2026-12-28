@@ -2,7 +2,7 @@
 
 # Sharvara NAS OS documentation
 
-How to install and use Sharvara NAS OS. **Applies to version 2.3.54.**
+How to install and use Sharvara NAS OS. **Applies to version 2.3.55.**
 
 **Parity and snapshots are not a backup** of a whole machine: also keep a copy somewhere else.
 
@@ -17,6 +17,7 @@ How to install and use Sharvara NAS OS. **Applies to version 2.3.54.**
 | [Apps](apps.md) | App store, Dockge, updates, graphics cards, plugins |
 | [Virtual machines](virtual-machines.md) | Creating virtual machines, CPUs and memory, graphics cards |
 | [System](system.md) | Updates, network (bonds, VLANs), secure access, firewall, notifications, UPS, users |
+| [API](api.md) | API keys: read the state of the NAS from a script or your own monitoring (from version 2.3.55) |
 | [Troubleshooting](troubleshooting.md) | Common problems and how to report a bug |
 
 ## Links
