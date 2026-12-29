@@ -160,6 +160,8 @@ never. **Sleep now** stops it at once and does not change the setting. The first
   the cache disks on never.
 - Around the nightly self-test the disks are woken, so that the tests keep running.
 - The window shows how often a disk woke up in the last 24 hours. Waking very often wears a disk; choose a longer time then.
+- *From version 2.3.57:* the window also shows how many of those wake-ups came without any read or write. After five of them in
+  24 hours the disk is left running for the time being.
 
 ## Replace a disk
 

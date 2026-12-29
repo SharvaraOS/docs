@@ -173,3 +173,26 @@ start again at step 3.
 
 *System → Plugins → Catalog* adds extra services to Sharvara itself. Plugins are signed, and you see what permissions a plugin asks
 for before you install it. A plugin with system permissions can do as much as an administrator.
+
+*From version 2.3.57.* A plugin can also ask for **all rights** on the system. You confirm that by typing its name, at install and
+at an update. Such a plugin does not see the data of Sharvara or of other plugins. That guards against mistakes, not against a
+plugin that means harm: with all rights it can get around it.
+
+### Controllers plugin
+
+*From version 2.3.57.* Shows your RAID and HBA controllers and the disks behind them. It changes nothing on a controller, and it
+asks for all rights, because the programs of the vendors need them.
+
+1. Install **Controllers** from the catalog and type its name to confirm.
+2. Press **Refresh** on its page. Without further programs you see the controllers and disks.
+3. For temperatures and status you need the program of the vendor. These are closed software of HPE and Broadcom with their own
+   licence; Sharvara does not supply them. Switch on *I accept the licence of the vendor* and press **Save**.
+   - HPE: press **Install ssacli**.
+   - Broadcom/LSI: download storcli from Broadcom, upload the zip (or the `.deb` and `.sig` file from its Ubuntu folder) and
+     press **Install storcli**. storcli has not been tried on a real controller yet.
+4. To follow temperatures, switch on **Measure temperatures every five minutes** and press **Save**. This is off by default.
+
+With measuring on, *Reporting* gets graphs and the *Overview* gets a panel **RAID/HBA controllers**. You get a notification when
+a controller is warmer than the limit you set (85 °C unless you change it), once, and again only after it has cooled down. You
+are also told once when ssacli reports another status than OK. SATA hard disks are not read out one by one, because they can be
+asleep.
